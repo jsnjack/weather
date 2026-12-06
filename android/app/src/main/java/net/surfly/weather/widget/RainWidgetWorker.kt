@@ -42,7 +42,6 @@ class RainWidgetWorker(
 
         /** Redraw from the store without network, e.g. after a resize. */
         const val KEY_RENDER_ONLY = "renderOnly"
-        private const val TAG = "RainWidget"
         private const val MOVED_THRESHOLD_M = 500.0
     }
 
@@ -181,7 +180,7 @@ class RainWidgetWorker(
             val db = WidgetStore.decode(d.png!!)
             if (lb != null && db != null) {
                 runCatching { WidgetStore.saveMap(ctx, id, l.png, d.png, meta, lat, lon) }
-                    .onFailure { Log.d(TAG, "Couldn't store the radar map", it) }
+                    .onFailure { Log.d(LOG_TAG, "Couldn't store the radar map", it) }
                 return MapState.Live(MapImages(lb, db), meta)
             }
         }
@@ -210,7 +209,6 @@ class RainWidgetWorker(
 
 /** Builds widget content, draws it at every size the launcher uses, and keeps the picker preview current. */
 object WidgetUpdater {
-    private const val TAG = "RainWidget"
     private const val PREVIEW_PREFS = "preview"
     private const val PREVIEW_INTERVAL_MS = 6 * 60 * 60 * 1000L
 
@@ -380,7 +378,7 @@ object WidgetUpdater {
                 android.appwidget.AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN,
                 views,
             )
-        }.onFailure { Log.d(TAG, "Widget preview not updated", it) }.getOrDefault(false)
+        }.onFailure { Log.d(LOG_TAG, "Widget preview not updated", it) }.getOrDefault(false)
         if (ok) prefs.edit { putLong("last", now) }
     }
 }

@@ -179,7 +179,7 @@ class ConfigureActivity : AppCompatActivity() {
         // activity's AppCompat inflater would swap in AppCompatImageView,
         // which RemoteViews refuses.
         val widget = runCatching { views.apply(applicationContext, host) }
-            .onFailure { Log.w("RainWidget", "Settings preview failed", it) }
+            .onFailure { Log.w(LOG_TAG, "Settings preview failed", it) }
             .getOrNull() ?: return
         host.addView(widget, FrameLayout.LayoutParams((PREVIEW_W * density).toInt(), (PREVIEW_H * density).toInt()))
         findViewById<View>(R.id.preview_card).visibility = View.VISIBLE

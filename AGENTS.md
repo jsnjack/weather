@@ -143,6 +143,7 @@ External APIs:
 make check          # fmt + vet + build + test + lint
 make android-check  # widget APK + JVM tests + Android lint
 make install        # build widget APK + explicit adb install -r
+make logs           # adb logcat -s RainWidget (LOG_TAG in LogTag.kt)
 make release-apk    # signed release APK in bin/release/weather-widget.apk
 make publish-apk    # put the signed APK on the install page again (retry)
 make build          # multi-arch binaries in bin/

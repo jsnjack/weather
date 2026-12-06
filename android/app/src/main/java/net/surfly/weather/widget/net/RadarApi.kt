@@ -5,6 +5,7 @@ import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import net.surfly.weather.widget.LOG_TAG
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -46,7 +47,7 @@ internal object RadarApi {
             client.newCall(Request.Builder().url(url).build()).execute().use { response ->
                 val verdict = RadarPolicy.classify(response.code, { response.header(it) }, Instant.now())
                 if (verdict !is RadarVerdict.Show) {
-                    Log.d("RainWidget", "Local radar: HTTP ${response.code}")
+                    Log.d(LOG_TAG, "Local radar: HTTP ${response.code}")
                     return RadarFetch(verdict, null)
                 }
                 val body = response.body ?: return RadarFetch(RadarVerdict.Failed, null)
@@ -59,7 +60,7 @@ internal object RadarApi {
                 RadarFetch(verdict, bytes)
             }
         } catch (e: java.io.IOException) {
-            Log.d("RainWidget", "Local radar request failed", e)
+            Log.d(LOG_TAG, "Local radar request failed", e)
             RadarFetch(RadarVerdict.Failed, null)
         }
     }

@@ -132,6 +132,11 @@ release-apk: version
 install: apk
 	adb install -r bin/$(BINARY)-widget.apk
 
+# The widget's log lines (LOG_TAG in LogTag.kt): refreshes, failed requests
+# and HTTP statuses.
+logs:
+	adb logcat -s RainWidget
+
 # release publishes the pushed master commit: it checks the tree, runs both
 # gates, builds the CLI archives and the signed release APK, and uploads them
 # to the GitHub release v<monova version> with grm, which authenticates with
@@ -176,4 +181,4 @@ publish-apk: release-preflight release-apk
 clean:
 	rm -rf bin/ $(BINARY)
 
-.PHONY: version start build apk android-check release-apk install release-preflight release test vet fmt lint check agents-size standards publish-apk clean
+.PHONY: version start build apk android-check release-apk install logs release-preflight release test vet fmt lint check agents-size standards publish-apk clean

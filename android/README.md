@@ -227,8 +227,9 @@ agent can `Read /tmp/phone.png` directly to view it.
 ## Runtime debugging
 
 Logcat — widgets only briefly host a process during refresh, so live
-`--pid` filtering usually catches nothing. Read the buffer after the
-fact instead:
+`--pid` filtering usually catches nothing. `make logs` (repo root) follows
+the app's one tag, `RainWidget` (`LOG_TAG` in `LogTag.kt`), whatever the
+process. To read the buffer after the fact, crashes included:
 
 ```bash
 adb logcat -d | grep -E 'AndroidRuntime|RainWidget|surfly\.weather'
