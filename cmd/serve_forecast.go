@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"html/template"
@@ -120,9 +121,15 @@ func getOpenMeteoDailyRangeUncached(lat, lon float64, days int) ([]DailyAggregat
 		if d.PrecipProbMax[i] != nil {
 			prob = *d.PrecipProbMax[i]
 		}
-		// Sun times are optional — parse best-effort.
-		sr, _ := time.ParseInLocation("2006-01-02T15:04", d.Sunrise[i], zone)
-		ss, _ := time.ParseInLocation("2006-01-02T15:04", d.Sunset[i], zone)
+		// Sun times are optional: one that does not parse stays the zero time.
+		sr, err := time.ParseInLocation("2006-01-02T15:04", d.Sunrise[i], zone)
+		if err != nil {
+			slog.Log(context.Background(), LevelTrace, "open-meteo daily: no sunrise", "date", ds, "err", err)
+		}
+		ss, err := time.ParseInLocation("2006-01-02T15:04", d.Sunset[i], zone)
+		if err != nil {
+			slog.Log(context.Background(), LevelTrace, "open-meteo daily: no sunset", "date", ds, "err", err)
+		}
 		out = append(out, DailyAggregate{
 			Date:            day,
 			WeatherCode:     d.WeatherCode[i],
