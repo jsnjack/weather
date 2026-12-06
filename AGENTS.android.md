@@ -26,8 +26,11 @@ the project's `AGENTS.md` and README.
   kotlinx has a comment saying what the app needs it for.
 - Builds must work from a terminal without Android Studio. Any Java 17 or
   newer runtime starts `./gradlew`; Gradle runs the build on the pinned JDK,
-  found on the machine or downloaded into `~/.gradle/jdks/`. Change it with
-  `./gradlew updateDaemonJvm --jvm-version=<version>`.
+  downloaded into `~/.gradle/jdks/`. Change it with
+  `./gradlew updateDaemonJvm --jvm-version=<version>`. Commit
+  `org.gradle.java.installations.auto-detect=false` in `gradle.properties`:
+  otherwise Gradle may pick a system Java that has no compiler (Fedora's
+  `java-25-openjdk` without `-devel`) and the build fails.
 - Locate the SDK with `ANDROID_HOME` or ignored `local.properties`, and
   document a command-line bootstrap. Once the SDK licence is accepted, Gradle
   installs the pinned platform and build tools, as it does the JDK. Tools not
