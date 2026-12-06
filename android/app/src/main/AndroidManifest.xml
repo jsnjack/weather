@@ -14,6 +14,7 @@
         android:icon="@drawable/ic_widget_preview"
         android:roundIcon="@drawable/ic_widget_preview"
         android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:supportsRtl="true"
         android:networkSecurityConfig="@xml/network_security_config"
         android:theme="@style/Theme.RainWidget">
