@@ -39,7 +39,7 @@ changing it:
 | Open-Meteo caching and pacing, `today`, `today --forecast` / `tomorrow` / `weekend` | [docs/forecasts.md](docs/forecasts.md) |
 | the 2-hour nowcast lines and their sources abroad: `forecast_*.go` | [docs/nowcast.md](docs/nowcast.md) |
 
-The widget's build and iterate workflow is in
+The widget's build and iterate workflow, and its device test record, are in
 [android/README.md](android/README.md).
 
 This file stays under 30,000 bytes, and `make check` fails when it is over

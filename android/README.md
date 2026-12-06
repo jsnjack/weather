@@ -241,6 +241,24 @@ WorkManager state (next periodic tick, queued one-shots, recent failures):
 adb shell dumpsys jobscheduler | grep -A 20 surfly.weather
 ```
 
+## Device test record
+
+Device: the Galaxy A56 named under "Target device" above. The repository
+records what was seen on it, not what each release was tested with:
+
+- `dumpsys activity broadcasts` showed Android holding the `USER_PRESENT`
+  broadcast for the cached widget, which led to the screen-on refresh
+  ([docs/widget.md](../docs/widget.md)).
+- A widget drawn as a single bitmap stayed light after One UI switched to
+  dark mode while the process was dead, which led to updates that carry both
+  themes ([docs/widget.md](../docs/widget.md)).
+- Right after `adb install -r`, the One UI launcher showed stale widget
+  frames (see "Visual iteration via screenshots" above).
+
+The Android version each of these was seen on, what each release was tested
+with, and what has not yet run on a device: not recorded yet. Add them here
+after the next device test.
+
 ## Widget configuration (per-instance, at runtime)
 
 When the widget is dropped on the home screen, a small dialog opens:
