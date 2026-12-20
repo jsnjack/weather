@@ -24,6 +24,20 @@ the project's `AGENTS.md` and README.
   An app with a lower `targetSdk` says why beside it. A library shared by
   several apps has one version in all. Each dependency outside AndroidX and
   kotlinx has a comment saying what the app needs it for.
+- Lock every resolved dependency, transitive ones and the build's plugins
+  included, so a build uses only versions that someone reviewed. Each module
+  calls `dependencyLocking { lockAllConfigurations() }` with
+  `LockMode.STRICT`, and the root `build.gradle.kts` and `settings.gradle.kts`
+  call `activateDependencyLocking()` on their `buildscript` classpath. Commit
+  the generated `gradle.lockfile`, `buildscript-gradle.lockfile` and
+  `settings-gradle.lockfile`; never edit them by hand. After a dependency or
+  toolchain change, `make lock` deletes them and writes them again with
+  `--write-locks`. It runs `:app:dependencies` with the Gradle tasks of
+  `make check` (`make android-check` in a mixed repo), then those of
+  `make release-apk` in a second run, because some configurations, such as
+  `androidApis`, resolve only inside a build task. Until then, a new or
+  raised version fails the build, and a lowered one stays at the locked
+  version.
 - Builds must work from a terminal without Android Studio. Any Java 17 or
   newer runtime starts `./gradlew`; Gradle runs the build on the pinned JDK,
   downloaded into `~/.gradle/jdks/`. Change it with
@@ -93,6 +107,7 @@ Expose these commands from the repository root:
 | `make test` / `make lint` | Run JVM tests and Android lint in a standalone app. |
 | `make android-check` | Build the APK, run JVM tests and Android lint in a mixed-language repo. |
 | `make check` | Run the primary project's validation gate; in a standalone app, the format step, APK build, JVM tests, Android lint and the `AGENTS.md` size check. |
+| `make lock` | Write the Gradle dependency lockfiles again after a dependency or toolchain change. |
 | `make install` | Explicitly install with `adb install -r`; never install as a build or check side effect. |
 | `make logs` | Show the app's log with `adb logcat -s <Tag>`. |
 | `make release-apk` | Build, sign and verify the release APK; delete it and fail when its certificate differs from `APP_CERT_SHA256`. |
