@@ -58,6 +58,14 @@ android {
     buildFeatures { viewBinding = true }
 }
 
+// Every resolved library, direct or transitive, must match gradle.lockfile,
+// so a build cannot use a version nobody reviewed; `make lock` writes it.
+// Strict: a configuration missing from the lockfile fails the build too.
+dependencyLocking {
+    lockAllConfigurations()
+    lockMode.set(LockMode.STRICT)
+}
+
 dependencies {
     implementation("androidx.core:core-ktx:1.19.1")
     // Material 3 theme with wallpaper colours, and the settings screen's toolbar,

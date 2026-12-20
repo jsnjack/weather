@@ -108,6 +108,17 @@ android-check: apk
 	@$(ANDROID_GRADLE) :app:testDebugUnitTest :app:lintDebug
 	@echo "==> make android-check: all green"
 
+# Writes the Gradle lockfiles again after a dependency or toolchain change.
+# The dependency report covers configurations no build step resolves, and
+# the build steps of android-check and release-apk cover the ones only a task
+# resolves, such as androidApis (AGENTS.android.md, "Project and toolchain").
+# The release build runs on its own, as in make release: in one run with
+# lint, lint failed reading release sources that the build was rewriting.
+lock:
+	rm -f android/settings-gradle.lockfile android/buildscript-gradle.lockfile android/app/gradle.lockfile
+	@$(ANDROID_GRADLE) --write-locks :app:dependencies :app:assembleDebug :app:testDebugUnitTest :app:lintDebug >/dev/null
+	@$(ANDROID_GRADLE) --write-locks :app:assembleRelease >/dev/null
+
 # release-apk builds the optimized, non-debuggable APK that releases publish
 # and signs it with the app key. The debug APK from make apk stays for
 # development.
@@ -181,4 +192,4 @@ publish-apk: release-preflight release-apk
 clean:
 	rm -rf bin/ $(BINARY)
 
-.PHONY: version start build apk android-check release-apk install logs release-preflight release test vet fmt lint check agents-size standards publish-apk clean
+.PHONY: lock version start build apk android-check release-apk install logs release-preflight release test vet fmt lint check agents-size standards publish-apk clean

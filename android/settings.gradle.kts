@@ -11,6 +11,12 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
+// Locks the settings plugins to settings-gradle.lockfile; `make lock` writes it.
+buildscript {
+    configurations.classpath {
+        resolutionStrategy.activateDependencyLocking()
+    }
+}
 // Resolves download URLs for gradle/gradle-daemon-jvm.properties, so Gradle
 // fetches the build JDK itself when no matching one is installed.
 plugins {

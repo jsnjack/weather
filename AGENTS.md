@@ -142,6 +142,7 @@ External APIs:
 ```bash
 make check          # fmt + vet + build + test + lint
 make android-check  # widget APK + JVM tests + Android lint
+make lock           # rewrite the Gradle lockfiles after a dependency or toolchain change
 make install        # build widget APK + explicit adb install -r
 make logs           # adb logcat -s RainWidget (LOG_TAG in LogTag.kt)
 make release-apk    # signed release APK in bin/release/weather-widget.apk

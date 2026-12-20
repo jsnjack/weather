@@ -78,6 +78,11 @@ are 37 (Android 17); the minimum supported Android version is 15 (API 35).
 | Android Gradle Plugin | 9.4.1 |
 | Kotlin | 2.4.21 (AGP built-in Kotlin) |
 
+The `*.lockfile`s under `android/` pin every library and Gradle plugin,
+transitive ones included, and the build fails when a resolved version differs
+from them. After changing a dependency or the toolchain, run `make lock` from
+the repository root and commit the lockfiles with the change.
+
 ## Bootstrap a fresh Fedora machine
 
 Two install paths. **Path A** is the agent's default — no GUI, smallest
